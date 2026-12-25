@@ -89,6 +89,7 @@
           <label class="w2">Когда оформляем в России<select id="i-when"></select><small>От месяца зависят возраст машины и ставка утильсбора.</small></label>
           <div class="w2"><p class="lab" id="cit-l">Гражданство покупателя</p><div class="seg" role="radiogroup" aria-labelledby="cit-l"><label><input type="radio" name="cit" value="ru" checked><span>Россия, Беларусь</span></label><label><input type="radio" name="cit" value="other"><span>Другая страна</span></label></div></div>
           <label class="w2 tick"><input id="i-second" type="checkbox"><span>За последний год я уже ввозил машину с льготным утильсбором</span></label>
+          <div class="w2 cmp"><label>Сколько такая стоит у вас в городе, ₽<input id="i-local" type="text" inputmode="numeric" autocomplete="off" placeholder="Например, 2 200 000"></label><a id="cmp-a" target="_blank" rel="noopener">Посмотреть цены в Яндексе</a><p id="cmp" aria-live="polite">Впишите цену, и мы покажем, есть ли выгода.</p></div>
         </fieldset>
 
         <fieldset class="step" data-step="2"><legend class="vh">Заявка</legend>
@@ -133,6 +134,18 @@
   </div>
 </section>
 
+<section class="safe" id="safe" aria-labelledby="safe-h">
+  <div class="wrap">
+    <div class="safe-g">
+      <div><h2 id="safe-h">Что у вас на&nbsp;руках до&nbsp;оплаты</h2><p>Если чего-то из списка нет, не платите. Ни нам, ни другим.</p></div>
+      <ol><li><b>Сама машина на видео</b>Фото, видео и VIN именно той машины, которую вы покупаете.</li><li><b>Результат осмотра</b>Кузов, краска, двигатель, история по VIN и сверка мощности с документами.</li><li><b>Ответ, выпустят ли её</b>Письменное подтверждение, кто законно оформляет вывоз. Без него машину не берём.</li><li><b>Точная сумма</b>Все платежи по конкретному VIN, а не примерный расчёт с сайта.</li><li><b>Договор</b>Сумма, порядок оплаты и условия возврата записаны до того, как вы платите.</li></ol>
+    </div>
+    <video id="s-video" controls playsinline preload="none" hidden></video>
+    <ul class="team" id="s-team" hidden></ul>
+    <dl class="terms" id="s-terms" hidden></dl>
+  </div>
+</section>
+
 <section class="rules" id="rules" aria-labelledby="rules-h">
   <div class="wrap">
     <div class="head"><h2 id="rules-h">Что можно вывезти из&nbsp;Грузии</h2><p>Правила сверены 25 декабря 2026 года. Каждую машину проверяем по VIN до того, как вы платите.</p></div>
@@ -173,6 +186,8 @@
 </main>
 
 <dialog id="dlg" aria-labelledby="d-t"><div class="d-top"><strong class="num" id="d-t"></strong><button type="button" id="d-x" aria-label="Закрыть">Закрыть</button></div><p id="d-c"></p><dl class="lines" id="d-l"></dl><p class="fine" id="d-n"></p></dialog>
+
+<div class="ask-c" id="ask-c" role="region" aria-label="Счётчик посещений" hidden><p>Можно считать посещения Яндекс Метрикой? Имя и телефон туда не передаём. <a href="privacy.html">Подробнее</a></p><button class="btn" type="button" data-c="1">Можно</button><button class="btn line" type="button" data-c="0">Нет</button></div>
 
 <footer><div class="wrap">
   <p class="big" aria-hidden="true">AUTO BRO77</p>

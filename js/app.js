@@ -3,6 +3,7 @@
   const root = document.documentElement; let live = root.classList.contains("live"); const nf = n => Math.round(n).toLocaleString("ru-RU"), rub = n => nf(n) + " ₽", num = s => +String(s).replace(/[^\d.,]/g, "").replace(",", ".") || 0;
   const plural = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c, k1 = n => Math.round(n / 1000) * 1000;
   const MON = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"], MIN = ["январе", "феврале", "марте", "апреле", "мае", "июне", "июле", "августе", "сентябре", "октябре", "ноябре", "декабре"], cap = s => s[0].toUpperCase() + s.slice(1);
+  let goal = () => { };
   const LARS = 235, now = new Date(), rates = Object.assign({}, C.rates), GRP = { "Кроссовер": "suv", "Внедорожник": "suv", "Седан": "sedan", "Хэтчбек": "hatch", "Универсал": "hatch", "Минивэн": "van" };
   const cities = Object.keys(M.pts).filter(n => M.pts[n].km >= 0).sort((a, b) => a === "Москва" ? -1 : b === "Москва" ? 1 : a.localeCompare(b, "ru"));
   const store = { get() { try { return JSON.parse(localStorage.getItem("bro77v2") || "{}"); } catch { return {}; } }, set(v) { try { localStorage.setItem("bro77v2", JSON.stringify(v)); } catch { } } };
@@ -34,7 +35,7 @@
       $("rail-i").style.transform = `scaleX(${cl((i + k + hold * .25 + (k ? .25 * (1 - k) : 0) + .02) / 3.25)})`; const s = Math.round(i + k); if (s !== on) { on = s; rail.forEach((l, n) => l.classList.toggle("on", n === s)); }
     }; requestAnimationFrame(frame);
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll(".order h2,.head>*,.law>div,.r-more>*,.faq h2,.faq details,.tr-top>*,.t-res,.big,.f-row>*").forEach(e => { e.classList.add("rise"); e.style.setProperty("--d", Math.min(.4, [...e.parentNode.children].indexOf(e) * .07) + "s"); io.observe(e); });
+    document.querySelectorAll(".order h2,.head>*,.safe-g>div,.safe ol li,.law>div,.r-more>*,.faq h2,.faq details,.tr-top>*,.t-res,.big,.f-row>*").forEach(e => { e.classList.add("rise"); e.style.setProperty("--d", Math.min(.4, [...e.parentNode.children].indexOf(e) * .07) + "s"); io.observe(e); });
   }
 
   /* ---------- поля и шаги ---------- */
@@ -68,7 +69,7 @@
   const ready = () => { document.querySelectorAll('[data-step="0"] [aria-invalid]').forEach(e => e.removeAttribute("aria-invalid")); const f = linkMode() ? (linkOk() ? "" : "link") : need, T = { link: ["Вставьте ссылку на объявление целиком, она начинается с https://", "i-link"], price: ["Укажите бюджет на машину, не меньше 500 $.", "i-price"], cc: ["Укажите объём двигателя в см³, например 1598.", "i-cc"], hp: ["Укажите мощность в л.с.", "i-hp"] }[f]; $("err0").textContent = T ? T[0] : ""; if (!T) return true; step(0, true); if (f === "cc" || f === "hp") $("more").open = true; $(T[1]).setAttribute("aria-invalid", "true"); $(T[1]).focus(); return false; };
   const paintExp = () => { if (!chk) return; const x = $("exp"), stop = chk.s === "stop", ru = cur === 1 && citizen() === "ru"; x.hidden = !stop && !(cur === 0 || ru); x.className = "exp " + (stop || cur === 0 ? chk.s : ""); x.innerHTML = !stop && ru ? "<b>Вывоз оформляем не на вас</b><p>С 15 мая 2025 года граждане России и Беларуси не могут быть экспортёрами машины из Грузии. Кто законно оформит вывоз, подтверждаем письменно до оплаты.</p>" : `<b>${chk.t}</b><p>${chk.d}</p>`; };
   const steps = [...document.querySelectorAll(".step")], tabs = [...$("tabs").querySelectorAll("button")];
-  function step(n, quiet) { if (n && !cur && !quiet && !ready()) return; cur = n; paintExp(); steps.forEach((s, i) => s.classList.toggle("cur", i === n)); tabs.forEach((b, i) => i === n ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")); $("back").hidden = !n; $("next").hidden = n === 2; $("send").hidden = n !== 2; $("next").textContent = n ? "Дальше: заявка" : "Дальше: маршрут"; if (!quiet) { const y = $("tabs").getBoundingClientRect().top - $("bar").offsetHeight - 12; if (y < 0 || y > innerHeight * .5) scrollBy({ top: y, behavior: live ? "smooth" : "auto" }); } }
+  function step(n, quiet) { if (n && !cur && !quiet && !ready()) return; cur = n; paintExp(); if (!quiet && n) goal("step" + (n + 1)); steps.forEach((s, i) => s.classList.toggle("cur", i === n)); tabs.forEach((b, i) => i === n ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")); $("back").hidden = !n; $("next").hidden = n === 2; $("send").hidden = n !== 2; $("next").textContent = n ? "Дальше: заявка" : "Дальше: маршрут"; if (!quiet) { const y = $("tabs").getBoundingClientRect().top - $("bar").offsetHeight - 12; if (y < 0 || y > innerHeight * .5) scrollBy({ top: y, behavior: live ? "smooth" : "auto" }); } }
   $("tabs").onclick = e => { const b = e.target.closest("button"); if (b) step(+b.dataset.s); }; $("next").onclick = () => step(cur + 1); $("back").onclick = () => step(cur - 1); step(0, true);
 
   /* ---------- карта ---------- */
@@ -96,6 +97,12 @@
   /* ---------- пересчёт ---------- */
   let shown = 0, tw = 0, lastCity = "";
   function count(to, pre) { cancelAnimationFrame(tw); if (to == null) { $("b-total").textContent = $("q-total").textContent = $("nav-t").textContent = pre; return; } const from = shown, t0 = performance.now(), f = n => { const k = live ? cl((n - t0) / 450) : 1, v = from + (to - from) * (1 - Math.pow(1 - k, 3)), s = pre + rub(k1(v)); shown = v; $("b-total").textContent = $("q-total").textContent = $("nav-t").textContent = s; if (k < 1) tw = requestAnimationFrame(f); }; f(t0); }
+  /* сравнение с ценой в городе клиента: показываем и невыгодный результат */
+  function compare(name, city, year) {
+    const v = num($("i-local").value), box = $("cmp").parentNode, d = v - res.total, fee = C.serviceFee == null ? " Наша работа сюда не входит." : ""; $("cmp-a").href = "https://yandex.ru/search/?text=" + encodeURIComponent(`купить ${name} ${year} ${city} цена`); $("cmp-a").hidden = linkMode() || !car;
+    const good = d > v * .03, bad = d < -v * .03; box.className = "w2 cmp" + (v < 100000 || need ? "" : good ? " good" : bad ? " bad" : "");
+    $("cmp").innerHTML = need ? "Сначала укажите машину и бюджет на первом шаге." : v < 100000 ? "Впишите цену, и мы покажем, есть ли выгода." : good ? `<b>Из Грузии дешевле на ~${rub(k1(d))}</b>Сравнили с расчётом ~${rub(k1(res.total))}.${fee}` : bad ? `<b>У вас дешевле на ~${rub(k1(-d))}</b>Эту машину выгоднее искать на месте. Попробуйте другую модель или возраст 3–5 лет.` : `<b>Почти одинаково</b>Разница меньше 3%, а ждать ${res.days[0]}–${res.days[1]} дней. Решайте по состоянию машины.`;
+  }
   function sync() {
     const [iy, im] = F.when.value.split("-").map(Number), city = F.city.value, km = M.pts[city].km, price = num(F.price.value), dd = d => `${d[0]}–${d[1]} ${plural(d[1], "день", "дня", "дней")}`;
     const q = { year: +F.year.value, month: +F.month.value, importY: iy, importM: im, cc: num(F.cc.value), hp: num(F.hp.value), fuel: fuel(), priceUsd: price, usd: rates.usd, eur: rates.eur, km, second: F.second.checked, serviceFee: C.serviceFee, costs: C.costs, days: C.days };
@@ -111,7 +118,7 @@
     const pass = new Date(q.year, q.month + 36, 1); $("b-note").textContent = [res.band === "bad" ? "Проверьте дату выпуска и месяц оформления." : "", res.band === "new" ? `Дешевле станет в ${MIN[pass.getMonth()]} ${pass.getFullYear()} года, когда машине исполнится 3 года.` : "", ...res.notes, C.serviceFee == null ? "Наша работа в сумму не входит." : "", `Курс ЦБ на ${rates.date}: € ${String(rates.eur.toFixed(2)).replace(".", ",")}. Вывоз, брокер, лаборатория и дорога указаны по рыночным ценам. ОСАГО не входит.`].filter(Boolean).join(" ");
     const D = C.days; $("legs").innerHTML = [[`Грузия → Верхний Ларс → Владикавказ`, `~${LARS} км`, `Граница, ${dd([1 + D.border[0], 1 + D.border[1]])}`], ["Таможня и документы", dd([D.customs[0] + D.docs[0], D.customs[1] + D.docs[1]]), "Пошлина, утильсбор, брокер, лаборатория, электронный паспорт"], ...(km ? [[`Владикавказ → ${city}`, `~${nf(km)} км`, `Автовоз, ${dd(res.road)}`]] : [])].map(l => `<li><b>${l[0]}</b><b class="num">${l[1]}</b><span class="num">${l[2]}</span></li>`).join("");
     $("m-km").textContent = `~${nf(LARS + km)} км`; $("m-to").textContent = `Грузия → ${city}`; if (city !== lastCity) { lastCity = city; route(city); document.querySelectorAll("[data-city]").forEach(e => e.textContent = city);[...$("pop").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === city)); }
-    $("q-city").value = city; if (document.activeElement !== $("q-price")) $("q-price").value = nf(price);
+    compare(name, city, q.year); $("q-city").value = city; if (document.activeElement !== $("q-price")) $("q-price").value = nf(price);
     $("send").disabled = chk.s === "stop"; $("send").textContent = chk.s === "stop" ? "Эту машину заказать нельзя" : "Отправить заявку"; if (!lnk && price >= 500) store.set({ car: car ? car.i : null, city, price }); models();
   }
   $("form").addEventListener("input", e => { if (e.target === $("i-range")) F.price.value = nf(+e.target.value); if (["grp", "mode"].includes(e.target.name) || e.target.closest('[data-step="2"]')) return; sync(); });
@@ -128,7 +135,7 @@
     const q = res.q, o = { name: who, phone: tel, via: document.querySelector("[name=via]:checked").value, note: $("i-note").value.trim(), site: $("i-site").value, consent: true, car: linkMode() ? "Машина по ссылке" : F.name.value.trim(), link: linkMode() ? $("i-link").value.trim() : "", made: `${String(q.month + 1).padStart(2, "0")}.${q.year}`, cc: q.cc, hp: q.hp, fuel: q.fuel, origin: F.from.value, citizen: citizen(), price_usd: q.priceUsd, city: F.city.value, import_month: F.when.value, total: need ? 0 : Math.round(res.total), partial: res.partial, export: chk.s };
     const btn = $("send"), done = $("done"); btn.disabled = true; btn.textContent = "Отправляем…";
     const text = [`Заявка AUTO BRO77`, `${o.name}, ${o.phone}, ответить: ${o.via}`, o.link || `${o.car}, выпуск ${o.made}, ${o.cc} см³, ${o.hp} л.с.`, `Грузия → ${o.city}` + (o.price_usd ? `, бюджет ${nf(o.price_usd)} $` : ""), `Расчёт: ${$("b-total").textContent}`, o.note].filter(Boolean).join("\n");
-    try { const j = await post(C.api, o); done.className = "done"; done.innerHTML = `<h3>Заявка ${j.number} принята</h3><p>Сохраните номер. По нему и последним четырём цифрам телефона видно, где машина.</p><button class="btn" type="button" id="d-tr">Открыть мой заказ</button>`; $("d-tr").onclick = () => { $("t-no").value = j.number; $("t-tel").value = dg.slice(-4); go("track"); $("tform").requestSubmit(); }; $("form").classList.add("sent"); document.querySelector(".step.cur").hidden = $("snav").hidden = $("exp").hidden = $("tabs").hidden = true; }
+    try { const j = await post(C.api, o); goal("order"); done.className = "done"; done.innerHTML = `<h3>Заявка ${j.number} принята</h3><p>Сохраните номер. По нему и последним четырём цифрам телефона видно, где машина.</p><button class="btn" type="button" id="d-tr">Открыть мой заказ</button>`; $("d-tr").onclick = () => { $("t-no").value = j.number; $("t-tel").value = dg.slice(-4); go("track"); $("tform").requestSubmit(); }; $("form").classList.add("sent"); document.querySelector(".step.cur").hidden = $("snav").hidden = $("exp").hidden = $("tabs").hidden = true; }
     catch (x) {
       if (x.user) { err.textContent = x.message; btn.disabled = false; btn.textContent = "Отправить заявку"; return; }
       done.className = "done fail"; done.innerHTML = `<h3>Заявка не отправлена</h3><p>Сервер не ответил. Скопируйте текст и пришлите его нам в мессенджер.</p><pre></pre><button class="btn" type="button" id="d-cp">Скопировать</button>`; done.querySelector("pre").textContent = text;
@@ -146,6 +153,18 @@
 
 
   /* ---------- подвал, курсы, запуск ---------- */
+  if (C.video) { $("s-video").src = C.video; $("s-video").hidden = false; }
+  const mk = (t, s, p) => { const e = document.createElement(t); if (s) e.textContent = s; p && p.appendChild(e); return e; };
+  (C.team || []).forEach(m => { const li = mk("li", "", $("s-team")); if (m.photo) { const i = mk("img", "", li); i.src = m.photo; i.alt = m.name; i.loading = "lazy"; } const p = mk("p", "", li); mk("b", m.name, p); mk("span", m.role, p); $("s-team").hidden = false; });
+  (C.terms || []).forEach(t => { const d = mk("div", "", $("s-terms")); mk("dt", t[0], d); mk("dd", t[1], d); $("s-terms").hidden = false; });
+  /* Метрика включается только после согласия посетителя */
+  if (/^\d+$/.test(C.metrika || "")) {
+    const id = +C.metrika, say = { get() { try { return localStorage.getItem("bro77c"); } catch { return null; } }, set(v) { try { localStorage.setItem("bro77c", v); } catch { } } };
+    const run = () => { window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); }; window.ym.l = Date.now(); const s = document.createElement("script"); s.async = true; s.src = "https://mc.yandex.ru/metrika/tag.js"; document.head.appendChild(s); window.ym(id, "init", { clickmap: false, webvisor: false, trackLinks: true, accurateTrackBounce: true }); goal = n => window.ym(id, "reachGoal", n); };
+    if (say.get() === "1") run(); else if (say.get() !== "0") $("ask-c").hidden = false;
+    $("ask-c").onclick = e => { const b = e.target.closest("[data-c]"); if (!b) return; say.set(b.dataset.c); $("ask-c").hidden = true; if (b.dataset.c === "1") run(); };
+  }
+  $("i-local").addEventListener("blur", () => { const n = num($("i-local").value); $("i-local").value = n ? nf(n) : ""; if (n) goal("compare"); });
   const ct = C.contacts, parts = [ct.place, ct.hours].filter(Boolean).map(s => { const d = document.createElement("span"); d.textContent = s; return d.outerHTML; }); if (ct.whatsapp) parts.push(`<a href="https://wa.me/${ct.whatsapp}">WhatsApp +${ct.whatsapp}</a>`); if (ct.telegram) parts.push(`<a href="https://t.me/${ct.telegram}">Telegram @${ct.telegram}</a>`); $("f-contact").innerHTML = parts.join("<br>"); $("f-op").textContent = C.operator; if (ct.whatsapp) { const a = document.createElement("a"); a.className = "btn"; a.href = "https://wa.me/" + ct.whatsapp; a.textContent = "WhatsApp"; a.target = "_blank"; a.rel = "noopener"; $("burger").before(a); }
   sync(); setT(-1, "Номер приходит сразу после отправки заявки.");
   fetch(C.api.replace("order.php", "rates.php")).then(r => r.ok ? r.json() : null).then(j => { if (j && j.usd > 20 && j.eur > 20) { Object.assign(rates, j); sync(); } }).catch(() => { });
