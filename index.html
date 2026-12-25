@@ -37,21 +37,21 @@
 <main>
 <section class="hero" id="top">
   <div class="view" id="heroview"><picture><source media="(max-width:820px)" srcset="img/lars-m.webp"><img src="img/lars.webp" alt="Автовоз на горной дороге к переходу Верхний Ларс на закате" fetchpriority="high"></picture></div>
-  <div class="hero-t"><h1>Авто из Грузии до&nbsp;вашего города</h1><p>Находим машину на рынке, оформляем и привозим. Расчёт виден сразу.</p></div>
+  <div class="hero-t"><h1>Авто из Грузии до&nbsp;вашего города</h1><p>Находим, проверяем и привозим. Вы платите только после осмотра и договора.</p></div>
   <form class="quick" id="quick" aria-label="Быстрый расчёт">
     <div class="q-from"><span>Откуда</span><b>Грузия</b></div>
     <label>Куда<select id="q-city"></select></label>
     <label>Машина<select id="q-car"></select></label>
     <label>Бюджет на машину, $<input id="q-price" type="text" inputmode="numeric" autocomplete="off"></label>
     <p class="q-sum" aria-live="polite"><strong class="num" id="q-total"></strong><span class="num" id="q-days"></span></p>
-    <button class="btn" type="submit">Перейти к&nbsp;заказу</button>
+    <button class="btn" type="submit">Посчитать подробно</button>
     <p class="q-link">Уже нашли машину? <button type="button" id="q-link">Пришлите ссылку, посчитаем</button></p>
   </form>
 </section>
 
 <section class="order" id="order" aria-labelledby="order-h">
   <div class="wrap">
-    <h2 id="order-h">Соберите заказ</h2>
+    <h2 id="order-h">Посчитайте свою машину</h2>
     <div class="ord">
       <form id="form" novalidate>
         <ol class="tabs" id="tabs"><li><button type="button" data-s="0"><b>Машина</b><span id="t0"></span></button></li><li><button type="button" data-s="1"><b>Маршрут</b><span id="t1"></span></button></li><li><button type="button" data-s="2"><b>Заявка</b><span>Имя и телефон</span></button></li></ol>
@@ -79,6 +79,7 @@
               <label class="w2">Откуда машину ввезли в Грузию<select id="i-from"><option value="unknown">Не знаю, проверьте сами</option><option value="eu">Из Евросоюза</option><option value="usa">Из США</option><option value="other">Из Японии, Кореи или другой страны</option></select></label>
             </div>
           </details>
+          <div class="w2 cmp"><label>Сколько такая стоит у вас в городе, ₽<input id="i-local" type="text" inputmode="numeric" autocomplete="off" placeholder="Например, 2 200 000"></label><a id="cmp-a" target="_blank" rel="noopener">Посмотреть цены в Яндексе</a><p id="cmp" aria-live="polite">Впишите цену, и мы покажем, есть ли выгода.</p></div>
           <p class="err w2" id="err0" role="alert"></p>
         </fieldset>
 
@@ -89,11 +90,10 @@
           <label class="w2">Когда оформляем в России<select id="i-when"></select><small>От месяца зависят возраст машины и ставка утильсбора.</small></label>
           <div class="w2"><p class="lab" id="cit-l">Гражданство покупателя</p><div class="seg" role="radiogroup" aria-labelledby="cit-l"><label><input type="radio" name="cit" value="ru" checked><span>Россия, Беларусь</span></label><label><input type="radio" name="cit" value="other"><span>Другая страна</span></label></div></div>
           <label class="w2 tick"><input id="i-second" type="checkbox"><span>За последний год я уже ввозил машину с льготным утильсбором</span></label>
-          <div class="w2 cmp"><label>Сколько такая стоит у вас в городе, ₽<input id="i-local" type="text" inputmode="numeric" autocomplete="off" placeholder="Например, 2 200 000"></label><a id="cmp-a" target="_blank" rel="noopener">Посмотреть цены в Яндексе</a><p id="cmp" aria-live="polite">Впишите цену, и мы покажем, есть ли выгода.</p></div>
         </fieldset>
 
         <fieldset class="step" data-step="2"><legend class="vh">Заявка</legend>
-          <label>Имя<input id="i-who" type="text" autocomplete="given-name" required></label><label>Телефон<input id="i-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
+          <label>Имя<input id="i-who" type="text" autocomplete="given-name" required></label><label>Телефон<input id="i-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required><small>Ответим сразу и там, где вы выберете ниже.</small></label>
           <div class="w2"><p class="lab" id="via-l">Как вам ответить</p><div class="seg" role="radiogroup" aria-labelledby="via-l"><label><input type="radio" name="via" value="WhatsApp" checked><span>WhatsApp</span></label><label><input type="radio" name="via" value="Telegram"><span>Telegram</span></label><label><input type="radio" name="via" value="Звонок"><span>Звонок</span></label></div></div>
           <label class="w2">Пожелания<textarea id="i-note" rows="3" placeholder="Цвет, комплектация, пробег"></textarea></label>
           <label class="hp" aria-hidden="true">Сайт<input id="i-site" type="text" tabindex="-1" autocomplete="off"></label>
@@ -103,7 +103,7 @@
         </fieldset>
         <div class="done" id="done" hidden tabindex="-1"></div>
         <div class="exp" id="exp" aria-live="polite"></div>
-        <div class="steps-nav" id="snav"><button class="btn line" type="button" id="back">Назад</button><button class="sum" type="button" id="sum" aria-haspopup="dialog"><strong class="num" id="nav-t"></strong><span>Из чего сумма</span></button><button class="btn" type="button" id="next">Дальше: маршрут</button><button class="btn" type="submit" id="send">Отправить заявку</button></div>
+        <div class="steps-nav" id="snav"><button class="btn line" type="button" id="back">Назад</button><button class="sum" type="button" id="sum" aria-haspopup="dialog"><strong class="num" id="nav-t"></strong><span>Из чего сумма</span></button><button class="btn" type="button" id="next">Дальше: маршрут</button><button class="btn" type="submit" id="send">Получить точный расчёт</button></div>
       </form>
 
       <aside class="side" aria-label="Маршрут и сумма">
@@ -150,9 +150,9 @@
   <div class="wrap">
     <div class="head"><h2 id="rules-h">Что можно вывезти из&nbsp;Грузии</h2><p>Правила сверены 25 декабря 2026 года. Каждую машину проверяем по VIN до того, как вы платите.</p></div>
     <div class="law">
-      <div class="no"><h3>Нельзя</h3><ul><li><b>Любая машина из США</b>В Россию не выпускают с 1 августа 2023 года.</li><li><b>Из Евросоюза: больше 1,9 л, гибрид или электро</b>Не выпускают с 26 сентября 2023 года.</li></ul></div>
       <div class="yes"><h3>Можно</h3><ul><li><b>Из Евросоюза: бензин или дизель до 1,9 л</b>Под запрет по объёму не попадает.</li></ul></div>
       <div class="ask"><h3>Спрашиваем таможню</h3><ul><li><b>Из Японии, Кореи и других стран</b>Запрета по объёму в объявленных правилах нет, проверяем конкретный VIN.</li></ul></div>
+      <div class="no"><h3>Нельзя</h3><ul><li><b>Любая машина из США</b>В Россию не выпускают с 1 августа 2023 года.</li><li><b>Из Евросоюза: больше 1,9 л, гибрид или электро</b>Не выпускают с 26 сентября 2023 года.</li></ul></div>
     </div>
     <div class="r-more">
       <div><h3>Кто оформляет вывоз</h3><p>С 15 мая 2025 года граждане России и Беларуси не могут вывезти машину из Грузии на своё имя. Законного экспортёра подтверждаем письменно до оплаты. Если подтверждения нет, эту машину не берём.</p><h3>Льготный утильсбор</h3><p>До 160 л.с., до 3 л, для себя, одна машина в год. Продать её раньше чем через 12 месяцев без доплаты нельзя.</p><h3>Что меняется в 2027 году</h3><p>Полный утильсбор для легковых дороже на 10%. Льготный утильсбор, пошлина для физлиц и таможенный сбор остаются прежними.</p></div>
@@ -183,6 +183,7 @@
     <div class="t-res"><div class="t-road" aria-hidden="true"><img src="img/car-suv.webp" width="986" height="557" alt="" id="t-car" loading="lazy"></div><ol id="tsteps"></ol><p id="tinfo" aria-live="polite"></p></div>
   </div>
 </section>
+<section class="last" aria-labelledby="last-h"><div class="wrap"><h2 id="last-h">Не уверены, какую брать?</h2><p>Напишите город и бюджет. Подскажем, что подходит, а что лучше искать дома.</p><button class="btn" type="button" id="help">Спросить совета</button></div></section>
 </main>
 
 <dialog id="dlg" aria-labelledby="d-t"><div class="d-top"><strong class="num" id="d-t"></strong><button type="button" id="d-x" aria-label="Закрыть">Закрыть</button></div><p id="d-c"></p><dl class="lines" id="d-l"></dl><p class="fine" id="d-n"></p></dialog>
