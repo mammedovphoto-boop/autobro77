@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AUTO BRO77: авто из Грузии под заказ с доставкой по России</title>
+<meta name="description" content="Подбор автомобилей в Грузии и доставка по России. Маршрут, пошлина, утильсбор и доставка до вашего города в одном расчёте.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#efede9">
+<link rel="canonical" href="https://mammedovphoto-boop.github.io/autobro77/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://mammedovphoto-boop.github.io/autobro77/">
+<meta property="og:image" content="https://mammedovphoto-boop.github.io/autobro77/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="AUTO BRO77: авто из Грузии с доставкой по России">
+<meta property="og:description" content="Выберите машину и город: сайт покажет маршрут, сроки и расчёт по статьям.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c9340c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='%23fff'%3E77%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/head-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/lars.webp" media="(min-width:821px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/lars-m.webp" media="(max-width:820px)" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Подбор и доставка автомобилей из Грузии в Россию","serviceType":"Подбор автомобиля, таможенное оформление, доставка","areaServed":{"@type":"Country","name":"Россия"},"provider":{"@type":"Organization","name":"AUTO BRO77","url":"https://mammedovphoto-boop.github.io/autobro77/","address":{"@type":"PostalAddress","addressCountry":"GE"}}}</script>
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('live')</script>
+</head>
+<body>
+<a class="skip" href="#order">Сразу к расчёту</a>
+<header class="bar" id="bar">
+  <a class="plate" href="#top" aria-label="AUTO BRO77, в начало"><span class="pm">AUTO BRO</span><span class="pr">77<small>RUS<svg viewBox="0 0 9 6" aria-hidden="true"><path fill="#fff" d="M0 0h9v2H0z"/><path fill="#1c57a5" d="M0 2h9v2H0z"/><path fill="#d52b1e" d="M0 4h9v2H0z"/></svg></small></span></a>
+  <nav aria-label="Разделы"><a href="#order">Расчёт и заказ</a><a href="#path">Как везём</a><a href="#rules">Что можно вывезти</a><a href="#faq">Вопросы</a></nav>
+  <a class="btn line" href="#track">Мой заказ</a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Меню"><i></i><i></i></button>
+</header>
+<div class="sheet" id="sheet"><a href="#order">Расчёт и заказ</a><a href="#path">Как везём</a><a href="#rules">Что можно вывезти</a><a href="#faq">Вопросы</a><a href="#track">Мой заказ</a></div>
+
+<main>
+<section class="hero" id="top">
+  <div class="view" id="heroview"><picture><source media="(max-width:820px)" srcset="img/lars-m.webp"><img src="img/lars.webp" alt="Автовоз на горной дороге к переходу Верхний Ларс на закате" fetchpriority="high"></picture></div>
+  <div class="hero-t"><h1>Авто из Грузии до&nbsp;вашего города</h1><p>Находим машину на рынке, оформляем и привозим. Расчёт виден сразу.</p></div>
+  <form class="quick" id="quick" aria-label="Быстрый расчёт">
+    <div class="q-from"><span>Откуда</span><b>Грузия</b></div>
+    <label>Куда<select id="q-city"></select></label>
+    <label>Машина<select id="q-car"></select></label>
+    <label>Бюджет на машину, $<input id="q-price" type="text" inputmode="numeric" autocomplete="off"></label>
+    <p class="q-sum" aria-live="polite"><strong class="num" id="q-total"></strong><span class="num" id="q-days"></span></p>
+    <button class="btn" type="submit">Перейти к&nbsp;заказу</button>
+    <p class="q-link">Уже нашли машину? <button type="button" id="q-link">Пришлите ссылку, посчитаем</button></p>
+  </form>
+</section>
+
+<section class="order" id="order" aria-labelledby="order-h">
+  <div class="wrap">
+    <h2 id="order-h">Соберите заказ</h2>
+    <div class="ord">
+      <form id="form" novalidate>
+        <ol class="tabs" id="tabs"><li><button type="button" data-s="0"><b>Машина</b><span id="t0"></span></button></li><li><button type="button" data-s="1"><b>Маршрут</b><span id="t1"></span></button></li><li><button type="button" data-s="2"><b>Заявка</b><span>Имя и телефон</span></button></li></ol>
+
+        <fieldset class="step" data-step="0"><legend class="vh">Машина</legend>
+          <div class="w2 seg" role="radiogroup" aria-label="Как выбрать машину"><label><input type="radio" name="mode" value="pick" checked><span>Подобрать модель</span></label><label><input type="radio" name="mode" value="link"><span>Есть ссылка на машину</span></label></div>
+          <div class="w2" id="linkbox" hidden><label>Ссылка на объявление<input id="i-link" type="url" inputmode="url" autocomplete="off" placeholder="https://" aria-describedby="link-h"></label><p class="fine" id="link-h">Подойдёт MyAuto, Autopapa или другой сайт. Проверим машину и пришлём точный расчёт. Если впишете цену и двигатель, сумма появится сразу.</p></div>
+          <div class="bodies w2" role="radiogroup" aria-label="Кузов" id="bodies">
+            <label><input type="radio" name="grp" value="suv" checked><img src="img/car-suv.webp" width="986" height="557" alt=""><span>Кроссовер</span></label>
+            <label><input type="radio" name="grp" value="sedan"><img src="img/car-sedan.webp" width="854" height="425" alt=""><span>Седан</span></label>
+            <label><input type="radio" name="grp" value="hatch"><img src="img/car-hatch.webp" width="882" height="445" alt=""><span>Хэтчбек, универсал</span></label>
+            <label><input type="radio" name="grp" value="van"><img src="img/car-van.webp" width="859" height="505" alt=""><span>Минивэн</span></label>
+          </div>
+          <div class="w2 picker" id="picker"><div class="orgs" id="orgs" role="group" aria-label="Страна марки"></div>
+            <div class="rows-h" aria-hidden="true"><span>Модель</span><span>Мощность</span><span>Таможня</span></div>
+            <div class="rows" id="models" role="group" aria-label="Модель"></div>
+            <p class="fine">Точную цену и наличие узнаём на рынке под вашу заявку.</p></div>
+          <label class="w2" id="own" hidden>Какую машину ищете<input id="i-name" type="text" autocomplete="off" placeholder="Марка, модель, двигатель"></label>
+          <div class="w2 trio"><label>Год выпуска<select id="i-year"></select></label><label>Месяц<select id="i-month"></select></label><label><span id="price-l">Бюджет на машину, $</span><input id="i-price" type="text" inputmode="numeric"></label></div>
+          <div class="w2 range"><input id="i-range" type="range" min="4000" max="50000" step="500" aria-label="Цена машины ползунком"><output class="num" id="price-rub"></output></div>
+          <details class="more w2" id="more"><summary><span>Двигатель и происхождение<small class="num" id="more-t"></small></span></summary>
+            <div class="grid2">
+              <label>Объём, см³<input id="i-cc" type="text" inputmode="numeric"></label><label>Мощность, л.с.<input id="i-hp" type="text" inputmode="numeric"></label>
+              <div class="w2 seg" role="radiogroup" aria-label="Двигатель"><label><input type="radio" name="fuel" value="ice" checked><span>Бензин, дизель</span></label><label><input type="radio" name="fuel" value="hybrid"><span>Гибрид</span></label><label><input type="radio" name="fuel" value="ev"><span>Электро</span></label></div>
+              <label class="w2">Откуда машину ввезли в Грузию<select id="i-from"><option value="unknown">Не знаю, проверьте сами</option><option value="eu">Из Евросоюза</option><option value="usa">Из США</option><option value="other">Из Японии, Кореи или другой страны</option></select></label>
+            </div>
+          </details>
+          <p class="err w2" id="err0" role="alert"></p>
+        </fieldset>
+
+        <fieldset class="step" data-step="1"><legend class="vh">Маршрут</legend>
+          <div class="way w2"><div><span>Откуда</span><b>Грузия</b></div><label>Куда<select id="i-city"></select></label></div>
+          <div class="w2"><p class="lab">Частые направления</p><div class="cities" id="pop"></div></div>
+          <ol class="legs w2" id="legs"></ol>
+          <label class="w2">Когда оформляем в России<select id="i-when"></select><small>От месяца зависят возраст машины и ставка утильсбора.</small></label>
+          <div class="w2"><p class="lab" id="cit-l">Гражданство покупателя</p><div class="seg" role="radiogroup" aria-labelledby="cit-l"><label><input type="radio" name="cit" value="ru" checked><span>Россия, Беларусь</span></label><label><input type="radio" name="cit" value="other"><span>Другая страна</span></label></div></div>
+          <label class="w2 tick"><input id="i-second" type="checkbox"><span>За последний год я уже ввозил машину с льготным утильсбором</span></label>
+        </fieldset>
+
+        <fieldset class="step" data-step="2"><legend class="vh">Заявка</legend>
+          <label>Имя<input id="i-who" type="text" autocomplete="given-name" required></label><label>Телефон<input id="i-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
+          <div class="w2"><p class="lab" id="via-l">Как вам ответить</p><div class="seg" role="radiogroup" aria-labelledby="via-l"><label><input type="radio" name="via" value="WhatsApp" checked><span>WhatsApp</span></label><label><input type="radio" name="via" value="Telegram"><span>Telegram</span></label><label><input type="radio" name="via" value="Звонок"><span>Звонок</span></label></div></div>
+          <label class="w2">Пожелания<textarea id="i-note" rows="3" placeholder="Цвет, комплектация, пробег"></textarea></label>
+          <label class="hp" aria-hidden="true">Сайт<input id="i-site" type="text" tabindex="-1" autocomplete="off"></label>
+          <label class="w2 tick"><input id="i-ok" type="checkbox"><span>Даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. <a href="privacy.html" target="_blank" rel="noopener">Политика обработки</a></span></label>
+          <p class="err w2" id="err" role="alert"></p>
+          <p class="w2 fine">Заявка бесплатна и ни к чему не обязывает. Деньги на сайте не принимаем.</p>
+        </fieldset>
+        <div class="done" id="done" hidden tabindex="-1"></div>
+        <div class="exp" id="exp" aria-live="polite"></div>
+        <div class="steps-nav" id="snav"><button class="btn line" type="button" id="back">Назад</button><button class="sum" type="button" id="sum" aria-haspopup="dialog"><strong class="num" id="nav-t"></strong><span>Из чего сумма</span></button><button class="btn" type="button" id="next">Дальше: маршрут</button><button class="btn" type="submit" id="send">Отправить заявку</button></div>
+      </form>
+
+      <aside class="side" aria-label="Маршрут и сумма">
+        <figure class="map"><svg id="map" viewBox="0 0 1000 600" role="img" aria-label="Карта маршрута"></svg><figcaption><b class="num" id="m-km"></b><span id="m-to"></span></figcaption></figure>
+        <div class="bill">
+          <div class="bill-top"><strong class="num" id="b-total"></strong><p><span id="b-car"></span><br><span class="num" id="b-days"></span></p></div>
+          <div class="share" id="share" aria-hidden="true"></div>
+          <dl id="b-lines" class="lines"></dl>
+          <p class="fine" id="b-note"></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="path" aria-labelledby="path-h">
+  <h2 class="vh" id="path-h">Как везём машину</h2>
+  <div class="stage">
+    <div class="view" id="filmview"><picture><source media="(max-width:820px)" srcset="img/market-m.webp"><img src="img/market.webp" alt="" loading="lazy"></picture></div>
+    <div class="strip">
+      <article><picture><source media="(max-width:820px)" srcset="img/market-m.webp"><img src="img/market.webp" alt="Кроссовер на авторынке на закате" loading="lazy"></picture><h3>Находим на рынке</h3><p>Ищем вашу модель среди машин в Грузии и присылаем фото, видео и VIN каждой.</p></article>
+      <article><picture><source media="(max-width:820px)" srcset="img/check-m.webp"><img src="img/check.webp" alt="Специалист осматривает переднее крыло кроссовера" loading="lazy"></picture><h3>Проверяем до оплаты</h3><p>Кузов, краска, двигатель, история по VIN. Мощность сверяем с документами: от неё зависит утильсбор.</p></article>
+      <article><picture><source media="(max-width:820px)" srcset="img/load-m.webp"><img src="img/load.webp" alt="Кроссовер заезжает по рампе в крытый автовоз" loading="lazy"></picture><h3>Грузим и оформляем</h3><p>Договор, вывоз, Верхний Ларс, таможня. Затем лаборатория и электронный паспорт.</p></article>
+      <article><picture><source media="(max-width:820px)" srcset="img/city-m.webp"><img src="img/city.webp" alt="Автовоз въезжает в город" loading="lazy"></picture><h3>Привозим к вам</h3><p>Передаём машину с документами для ГИБДД. Где она сейчас, видно по номеру заказа.</p></article>
+      <ol class="rail" id="rail"><li><button type="button">Рынок</button></li><li><button type="button">Проверка</button></li><li><button type="button">Дорога</button></li><li><button type="button" data-city>Ваш город</button></li></ol>
+      <span class="rail-fill" aria-hidden="true"><i id="rail-i"></i></span>
+    </div>
+  </div>
+</section>
+
+<section class="rules" id="rules" aria-labelledby="rules-h">
+  <div class="wrap">
+    <div class="head"><h2 id="rules-h">Что можно вывезти из&nbsp;Грузии</h2><p>Правила сверены 25 декабря 2026 года. Каждую машину проверяем по VIN до того, как вы платите.</p></div>
+    <div class="law">
+      <div class="no"><h3>Нельзя</h3><ul><li><b>Любая машина из США</b>В Россию не выпускают с 1 августа 2023 года.</li><li><b>Из Евросоюза: больше 1,9 л, гибрид или электро</b>Не выпускают с 26 сентября 2023 года.</li></ul></div>
+      <div class="yes"><h3>Можно</h3><ul><li><b>Из Евросоюза: бензин или дизель до 1,9 л</b>Под запрет по объёму не попадает.</li></ul></div>
+      <div class="ask"><h3>Спрашиваем таможню</h3><ul><li><b>Из Японии, Кореи и других стран</b>Запрета по объёму в объявленных правилах нет, проверяем конкретный VIN.</li></ul></div>
+    </div>
+    <div class="r-more">
+      <div><h3>Кто оформляет вывоз</h3><p>С 15 мая 2025 года граждане России и Беларуси не могут вывезти машину из Грузии на своё имя. Законного экспортёра подтверждаем письменно до оплаты. Если подтверждения нет, эту машину не берём.</p><h3>Льготный утильсбор</h3><p>До 160 л.с., до 3 л, для себя, одна машина в год. Продать её раньше чем через 12 месяцев без доплаты нельзя.</p><h3>Что меняется в 2027 году</h3><p>Полный утильсбор для легковых дороже на 10%. Льготный утильсбор, пошлина для физлиц и таможенный сбор остаются прежними.</p></div>
+      <table class="num"><caption>Утильсбор для машины старше 3 лет, двигатель 1–2 л</caption><thead><tr><th scope="col">Мощность</th><th scope="col">2026 год</th><th scope="col">2027 год</th></tr></thead><tbody><tr class="hit"><th scope="row">до 160 л.с.</th><td>5 200 ₽</td><td>5 200 ₽</td></tr><tr><th scope="row">160–190 л.с.</th><td>1 492 800 ₽</td><td>1 642 000 ₽</td></tr><tr><th scope="row">190–220 л.с.</th><td>1 584 000 ₽</td><td>1 742 400 ₽</td></tr><tr><th scope="row">220–250 л.с.</th><td>1 677 600 ₽</td><td>1 845 400 ₽</td></tr></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-g">
+    <div><h2 id="faq-h">Частые вопросы</h2><figure><img src="img/light.webp" width="1100" height="1240" alt="Фара автомобиля крупным планом" loading="lazy"></figure></div>
+    <div>
+      <details><summary>Почему выгоднее машина 3–5 лет?</summary><p>Пошлина на неё считается по объёму двигателя, а не по цене, и ставка самая низкая. До 3 лет платят 48–54% цены, после 5 лет ставка за см³ почти вдвое выше.</p></details>
+      <details><summary>Какие платежи входят в сумму?</summary><p>Машина, пошлина, утильсбор, таможенный сбор, вывоз из Грузии, дорога, брокер и склад таможни, СБКТС и ЭПТС, госпошлина за номера и СТС. Отдельно считаются ОСАГО и наша работа по договору.</p></details>
+      <details><summary>Насколько точна сумма на сайте?</summary><p>Пошлина, сбор и утильсбор считаются по действующим ставкам и курсу ЦБ. Вывоз, доставка, брокер и лаборатория указаны по рыночным ценам. Точную сумму по конкретному VIN даём до договора.</p></details>
+      <details><summary>Когда нужно платить?</summary><p>После проверки машины и подписания договора. Сумма, порядок оплаты и условия возврата записаны в договоре.</p></details>
+      <details><summary>Сколько ждать?</summary><p>Срок в расчёте начинается с покупки машины. Больше всего на него влияет очередь на Верхнем Ларсе: в сезон она занимает 2–5 дней, а в непогоду переход закрывают.</p></details>
+      <details><summary>Можно везти машину мощнее 160 л.с.?</summary><p>Да, но льготного утильсбора не будет. Поставьте мощность в расчёте и сравните сумму.</p></details>
+      <details><summary>Что нужно, чтобы поставить машину на учёт?</summary><p>Таможенное оформление, уплаченный утильсбор, СБКТС и электронный паспорт (ЭПТС). Кнопка ЭРА-ГЛОНАСС при ввозе для себя не нужна: отсрочка действует до 31 декабря 2027 года, если её не отменят раньше.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="track" id="track" aria-labelledby="track-h">
+  <div class="wrap">
+    <div class="tr-top"><h2 id="track-h">Где моя машина</h2>
+      <form id="tform" novalidate><label>Номер заказа<input id="t-no" type="text" placeholder="AB-000000" autocomplete="off" autocapitalize="characters"></label><label>4 последние цифры телефона<input id="t-tel" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></label><button class="btn" type="submit">Найти</button><p class="err" id="terr" role="alert"></p></form></div>
+    <div class="t-res"><div class="t-road" aria-hidden="true"><img src="img/car-suv.webp" width="986" height="557" alt="" id="t-car" loading="lazy"></div><ol id="tsteps"></ol><p id="tinfo" aria-live="polite"></p></div>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg" aria-labelledby="d-t"><div class="d-top"><strong class="num" id="d-t"></strong><button type="button" id="d-x" aria-label="Закрыть">Закрыть</button></div><p id="d-c"></p><dl class="lines" id="d-l"></dl><p class="fine" id="d-n"></p></dialog>
+
+<footer><div class="wrap">
+  <p class="big" aria-hidden="true">AUTO BRO77</p>
+  <div class="f-row"><p id="f-contact"></p><p><a href="privacy.html">Политика обработки данных</a><br><a href="consent.html">Согласие на обработку данных</a></p><p>Расчёты ориентировочные и не являются публичной офертой. Изображения созданы для сайта и не показывают машины в продаже.<br><span id="f-op"></span></p></div>
+</div></footer>
+<script src="js/config.js"></script><script src="js/cars.js"></script><script src="js/map-data.js"></script><script src="js/calc.js"></script><script src="js/depth.js"></script><script src="js/app.js"></script>
+</body>
+</html>
