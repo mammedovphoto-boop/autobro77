@@ -30,6 +30,6 @@ window.DEPTH = function (box, names, focus) {
     if (!ready || !W) return; const A = set[names[ia]], B = set[names[ib]], a = cover(names[ia], A), b = cover(names[ib], B); sx += (mx - sx) * .05; sy += (my - sy) * .05;
     [A.t, A.z, B.t, B.z].forEach((x, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); });
     gl.uniform2fv(U.cA, a[0]); gl.uniform2fv(U.oA, a[1]); gl.uniform2fv(U.cB, b[0]); gl.uniform2fv(U.oB, b[1]); gl.uniform2f(U.mv, sx * -.02 + Math.sin(t * .22) * .006, sy * .012 + Math.sin(t * .17) * .003); gl.uniform2f(U.px, W, H);
-    gl.uniform1f(U.k, k); gl.uniform1f(U.dA, da); gl.uniform1f(U.dB, db); gl.uniform1f(U.t, t % 600); gl.uniform1f(U.fA, names[ia] === "lars" ? 1 : .32); gl.uniform1f(U.fB, .32); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.uniform1f(U.k, k); gl.uniform1f(U.dA, da); gl.uniform1f(U.dB, db); gl.uniform1f(U.t, t % 600); gl.uniform1f(U.fA, names[ia] === "lars" ? 1 : .32); gl.uniform1f(U.fB, names[ib] === "lars" ? 1 : .32); gl.drawArrays(gl.TRIANGLES, 0, 3);
   } }; size(); return api;
 };

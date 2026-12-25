@@ -15,10 +15,10 @@
   /* ---------- живые фото ---------- */
   const still = () => { live = false; root.classList.remove("live"); }, film = $("path"), arts = [...film.querySelectorAll("article")], rail = [...document.querySelectorAll("#rail li")];
   const SEG = [["h", .7], ["m", 1], ["h", .7], ["m", 1], ["h", .7], ["m", 1], ["h", .8]], SUM = SEG.reduce((a, s) => a + s[1], 0), ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, holds = []; { let p = 0; SEG.forEach(s => { if (s[0] === "h") holds.push([p, p + s[1]]); p += s[1]; }); }
-  const hero = live && DEPTH($("heroview"), ["lars"], { lars: { d: [.5, .62], m: [.5, .6] } }); if (live && !hero) still(); if (hero) hero.onfail = still;
+  let hero = live && DEPTH($("heroview"), ["market"], { market: { d: [.5, .54], m: [.5, .3] } }); if (live && !hero) still(); if (hero) hero.onfail = still;
   let fv = null, seenHero = true, seenFilm = false, u = 0, last = performance.now(), on = -1, slow = .016, calm = 4000, q = 1;
   if (live) {
-    const make = () => { if (fv) return; fv = DEPTH($("filmview"), ["market", "check", "load", "city"], { market: { d: [.5, .62], m: [.5, .34] }, check: { d: [.5, .6], m: [.5, .42] }, load: { d: [.5, .58], m: [.5, .5] }, city: { d: [.5, .56], m: [.5, .5] } }); if (!fv) still(); else fv.onfail = still; };
+    const make = () => { if (fv) return; fv = DEPTH($("filmview"), ["check", "load", "lars", "city"], { lars: { d: [.5, .6], m: [.5, .6] }, check: { d: [.5, .6], m: [.5, .42] }, load: { d: [.5, .58], m: [.5, .5] }, city: { d: [.5, .56], m: [.5, .5] } }); if (!fv) still(); else fv.onfail = still; };
     new IntersectionObserver(e => { if (e[0].isIntersecting) make(); }, { rootMargin: "140% 0px" }).observe(film); new IntersectionObserver(e => seenFilm = e[0].isIntersecting).observe(film); new IntersectionObserver(e => seenHero = e[0].isIntersecting).observe($("top"));
     const bar = () => $("bar").offsetHeight, span = () => film.offsetHeight - (innerHeight - bar()), yOf = i => film.offsetTop - bar() + (holds[i][0] + holds[i][1]) / 2 / SUM * span();
     const snaps = holds.map(() => { const d = document.createElement("i"); d.className = "snap"; film.appendChild(d); return d; }), place = () => snaps.forEach((d, i) => { d.style.top = yOf(i) - film.offsetTop + bar() + "px"; });
@@ -26,7 +26,7 @@
     const sm = (a, b, v) => { const t = cl((v - a) / (b - a)); return t * t * (3 - 2 * t); };
     const frame = ts => {
       if (!live) return; const dt = Math.min(.05, (ts - last) / 1000), t = ts / 1000; last = ts; requestAnimationFrame(frame);
-      /* слабое устройство: снижаем чёткость картинки, а не плавность */ slow = slow * .95 + dt * .05; if (slow > .03 && ts > calm && q > .45) { q -= .2; calm = ts + 1500; slow = .016; [hero, fv].forEach(v => v && v.size(q)); }
+      /* слабое устройство: снижаем чёткость картинки, а не плавность */ slow = slow * .95 + dt * .05; if (slow > .03 && ts > calm && hero && seenHero) { hero = null; $("heroview").classList.remove("on"); calm = ts + 1500; slow = .016; } else if (slow > .03 && ts > calm && q > .65) { q -= .2; calm = ts + 1500; slow = .016; [hero, fv].forEach(v => v && v.size(q)); }
       if (seenHero && hero) { const y = cl(scrollY / innerHeight); hero.draw(0, 0, 0, .1 + .035 * Math.sin(t * .16 - 1.2) + y * .22, 0, t); }
       if (!seenFilm) return; const r = film.getBoundingClientRect(), target = cl((bar() - r.top) / Math.max(1, span())) * SUM; u += (target - u) * (1 - Math.exp(-dt * 7)); if (Math.abs(target - u) < .0004) u = target;
       let p = 0, i = 0, k = 0, hold = 0; for (const [ty, l] of SEG) { if (u <= p + l || p + l >= SUM - .001) { if (ty === "m") { i--; k = ease(cl((u - p) / l)); } else hold = cl((u - p) / l); break; } if (ty === "h") i++; p += l; } i = cl(i, 0, 3); const j = Math.min(3, i + 1);
