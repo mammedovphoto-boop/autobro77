@@ -31,6 +31,9 @@
   function calc(i) {
     const by = i.importY, bm = i.importM, age = (by - i.year) * 12 + (bm - i.month), priceRub = i.priceUsd * i.usd, over3 = age >= 36;
     const o = { age, priceRub, band: age < 0 ? "bad" : age < 36 ? "new" : age <= 60 ? "pass" : "old", notes: [] };
+    /* граничный месяц: решает день выпуска и день оформления */
+    if (age === 36) o.notes.push("В этом месяце машине исполняется 3 года. Если оформить раньше этого дня, она ещё не проходная и пошлина будет выше.");
+    if (age === 60) o.notes.push("В этом месяце машине исполняется 5 лет. Если оформить позже этого дня, пошлина будет почти вдвое выше. Оставьте запас.");
     if (i.fuel === "ev") { o.ets = null; o.etsNote = "для электромобиля считается отдельно"; }
     else if (age < 36) { const e = priceRub / i.eur, r = pick(ETS03, e); o.ets = Math.max(e * r[1], i.cc * r[2]) * i.eur; o.etsNote = `${Math.round(r[1] * 100)}% от цены, но не меньше ${String(r[2]).replace(".", ",")} € за см³`; }
     else { const r = pick(age <= 60 ? ETS35 : ETS5, i.cc); o.ets = i.cc * r[1] * i.eur; o.etsNote = `${String(r[1]).replace(".", ",")} € × ${i.cc.toLocaleString("ru-RU")} см³`; }
